@@ -1,0 +1,36 @@
+import { Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import WhatsAppButton from './components/WhatsAppButton'
+import ScrollToTop from './components/ScrollToTop'
+
+import Home from './pages/Home'
+import About from './pages/About'
+import Products from './pages/Products'
+import Capabilities from './pages/Capabilities'
+import Gallery from './pages/Gallery'
+import Contact from './pages/Contact'
+import NotFound from './pages/NotFound'
+
+export default function App() {
+  return (
+    <div className="app-shell">
+      <a href="#main" className="skip-link">Skip to content</a>
+      <ScrollToTop />
+      <Navbar />
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/capabilities" element={<Capabilities />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  )
+}

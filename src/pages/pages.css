@@ -1,0 +1,108 @@
+/* Shared layout patterns used across inner pages */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.split--reverse .split__media { order: -1; }
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; }
+  .split--reverse .split__media { order: 0; }
+}
+
+.media-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 6px solid #fff;
+  outline: 1px solid var(--line);
+}
+
+.prose p { font-size: 1.04rem; }
+.prose h2 { margin-bottom: 0.8rem; }
+
+.check-list { list-style: none; display: grid; gap: 0.8rem; margin-top: 1.2rem; }
+.check-list li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-weight: 500;
+  color: var(--ink);
+}
+.check-list li svg {
+  color: #fff;
+  background: var(--green-wa);
+  border-radius: 50%;
+  padding: 3px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Numbered timeline (QC / process) */
+.timeline { display: grid; gap: 1.2rem; }
+.timeline-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.2rem;
+  align-items: start;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.timeline-step__num {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--amber-600);
+  background: var(--amber-50);
+  width: 52px; height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+.timeline-step h3 { margin-bottom: 0.3rem; }
+.timeline-step p { margin: 0; font-size: 0.95rem; }
+@media (max-width: 620px) {
+  .timeline { grid-template-columns: 1fr; }
+}
+
+/* Value / capability cards */
+.cap-card { padding: 1.7rem 1.5rem; height: 100%; }
+.cap-card__icon {
+  display: inline-flex;
+  width: 50px; height: 50px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--blue-50);
+  color: var(--navy-700);
+  margin-bottom: 1rem;
+}
+.cap-card h3 { margin-bottom: 0.45rem; }
+.cap-card p { margin: 0; font-size: 0.95rem; }
+
+/* Capacity stats inline (Capabilities page) */
+.capacity-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+.capacity-stat {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.2rem;
+}
+.capacity-stat strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.7rem;
+  color: var(--navy-800);
+  line-height: 1;
+}
+.capacity-stat span { font-size: 0.88rem; color: var(--muted); }
