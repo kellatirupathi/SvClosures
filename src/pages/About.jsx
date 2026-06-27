@@ -1,4 +1,4 @@
-import { company, stats, certifications, industriesServed } from '../data/siteConfig'
+import { company, stats, certifications, industriesServed, images } from '../data/siteConfig'
 import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
 import Thumb from '../components/Thumb'
@@ -10,6 +10,7 @@ export default function About() {
   return (
     <>
       <PageHeader
+        image={images.facility}
         crumb="About"
         eyebrow="About Sv Closures"
         title="A closures manufacturer built on precision and trust"
@@ -41,7 +42,7 @@ export default function About() {
           </Reveal>
           <Reveal className="split__media" delay={120}>
             <div className="media-frame">
-              <Thumb label="Our Manufacturing Facility" ratio="4 / 3" />
+              <Thumb label="Our Manufacturing Facility" image={images.facility} ratio="4 / 3" />
             </div>
           </Reveal>
         </div>

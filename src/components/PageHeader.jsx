@@ -2,9 +2,16 @@ import { Link } from 'react-router-dom'
 import './PageHeader.css'
 
 /** Reusable hero band shown at the top of inner pages. */
-export default function PageHeader({ eyebrow, title, subtitle, crumb }) {
+export default function PageHeader({ eyebrow, title, subtitle, crumb, image }) {
   return (
-    <section className="page-header">
+    <section className={`page-header ${image ? 'page-header--img' : ''}`}>
+      {image && (
+        <div
+          className="page-header__photo"
+          style={{ backgroundImage: `url(${image})` }}
+          aria-hidden="true"
+        />
+      )}
       <div className="page-header__glow" aria-hidden="true" />
       <div className="container page-header__inner">
         {crumb && (

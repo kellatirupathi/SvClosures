@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { company, stats, strengths, products, industriesServed } from '../data/siteConfig'
+import { company, stats, strengths, products, industriesServed, images } from '../data/siteConfig'
 import Icon from '../components/Icon'
 import Reveal from '../components/Reveal'
 import Thumb from '../components/Thumb'
@@ -39,7 +39,7 @@ export default function Home() {
 
           <div className="hero__visual" aria-hidden="true">
             <div className="hero__card hero__card--main">
-              <Thumb label="Precision Closures" ratio="1 / 1" />
+              <Thumb label="Precision Closures" image={images.heroProduct} ratio="1 / 1" priority />
             </div>
             <div className="hero__card hero__card--float hero__card--a">
               <Icon name="quality" size={26} />
@@ -113,7 +113,7 @@ export default function Home() {
           <div className="grid grid-3">
             {products.slice(0, 6).map((p, i) => (
               <Reveal className="card product-card" key={p.id} delay={(i % 3) * 70}>
-                <Thumb label={p.name} category={p.industries[0]} />
+                <Thumb label={p.name} category={p.industries[0]} image={p.image} />
                 <div className="product-card__body">
                   <h3>{p.name}</h3>
                   <p>{p.summary}</p>

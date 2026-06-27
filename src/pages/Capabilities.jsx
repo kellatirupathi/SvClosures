@@ -1,4 +1,4 @@
-import { capabilities, qcSteps, stats } from '../data/siteConfig'
+import { capabilities, qcSteps, stats, images } from '../data/siteConfig'
 import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
 import Thumb from '../components/Thumb'
@@ -12,6 +12,7 @@ export default function Capabilities() {
   return (
     <>
       <PageHeader
+        image={images.productionLine}
         crumb="Capabilities"
         eyebrow="Manufacturing Capabilities"
         title="The machinery, process & people behind every closure"
@@ -60,7 +61,7 @@ export default function Capabilities() {
           </Reveal>
           <Reveal className="split__media" delay={120}>
             <div className="media-frame">
-              <Thumb label="High-Volume Production Line" ratio="4 / 3" />
+              <Thumb label="High-Volume Production Line" image={images.productionLine} ratio="4 / 3" />
             </div>
           </Reveal>
         </div>

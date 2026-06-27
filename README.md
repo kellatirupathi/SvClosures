@@ -45,8 +45,12 @@ Search for `TODO` and replace every placeholder with the real brief from the cli
 4. **Products** — replace the placeholder `products` array with real products,
    descriptions and specs (evaluation weights this 30% — no placeholder content).
 5. **Certifications** — confirm with POC; remove any not actually held.
-6. **Gallery photos** — drop real images in `public/gallery/` and replace the
-   `<Thumb />` placeholders with `<img>` tags in `src/pages/Gallery.jsx`.
+6. **Photos** — the site currently uses license-clear Unsplash stock photos,
+   defined in the `images` object in `siteConfig.js`. Replace each URL with Sv
+   Closures' own factory, product and team photos (paste hosted URLs, or drop
+   files in `public/gallery/` and reference them as `/gallery/your-file.jpg`).
+   The `<Thumb>` component automatically falls back to a gradient motif if any
+   image is missing, so the layout never breaks.
 7. **Logo & brand colours** — swap the inline logo in `Navbar.jsx`/`Footer.jsx`
    and adjust the CSS variables in `src/styles/global.css` (`:root`).
 

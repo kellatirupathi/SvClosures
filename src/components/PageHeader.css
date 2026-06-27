@@ -5,6 +5,20 @@
   color: #fff;
   padding-block: clamp(54px, 8vw, 96px);
 }
+.page-header__photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.22;
+  mix-blend-mode: luminosity;
+}
+.page-header--img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(10, 31, 54, 0.82) 0%, rgba(20, 57, 99, 0.78) 100%);
+}
 .page-header__glow {
   position: absolute;
   top: -40%;

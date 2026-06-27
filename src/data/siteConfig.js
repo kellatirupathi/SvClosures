@@ -40,6 +40,43 @@ export const company = {
   },
 }
 
+/**
+ * IMAGE LIBRARY — license-clear Unsplash photos (free to use, no attribution
+ * required). These are real manufacturing / packaging / closure images chosen
+ * to fit Sv Closures.
+ *
+ * ⚠️  TEAM NOTE: During Discovery, replace these URLs with the client's OWN
+ * factory, product and team photos. Either paste their hosted URLs here, or
+ * drop files in /public/gallery and reference them as "/gallery/your-file.jpg".
+ * Everything reads from THIS object, so you only edit in one place.
+ *
+ * URL params (?w=...&q=80&auto=format&fit=crop) keep payloads small for fast
+ * sub-3s loads. Do not remove them.
+ */
+const ux = (id, w = 900, h = 700) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`
+
+export const images = {
+  // Hero / facility
+  heroProduct: ux('1605000797499-95a51c5269ae', 800, 800), // bottles with caps on line
+  facility: ux('1581092160562-40aa08e78837', 900, 700), // industrial facility worker
+  productionLine: ux('1565043666747-69f6646db940', 900, 700), // factory production line
+  qcLab: ux('1530124566582-a618bc2615dc', 900, 700), // inspection / lab
+
+  // Products (closures / caps / bottles)
+  ppCaps: ux('1622597467836-f3285f2131b8', 800, 600), // plastic bottle caps
+  tamperEvident: ux('1606787366850-de6330128bfc', 800, 600), // sealed bottles
+  dispensing: ux('1556228578-8c89e6adf883', 800, 600), // dispensing / cosmetic bottles
+  crCaps: ux('1584308666744-24d5c474f2ae', 800, 600), // pharma bottles
+  inductionLiners: ux('1607619056574-7b8d3ee536b2', 800, 600), // foil / packaging
+  customClosures: ux('1581093588401-fbb62a02f120', 800, 600), // moulding / engineering
+
+  // Gallery extras
+  warehouse: ux('1553413077-190dd305871c', 800, 800), // warehouse dispatch
+  tooling: ux('1567789884554-0b844b597180', 800, 800), // tooling / machinery
+  team: ux('1581094794329-c8112a89af12', 800, 800), // engineers inspecting
+}
+
 export const stats = [
   { value: '10+', label: 'Years of manufacturing' },
   { value: '500M+', label: 'Closures produced annually' },
@@ -74,6 +111,7 @@ export const products = [
   {
     id: 'pp-caps',
     name: 'PP Screw Caps',
+    image: images.ppCaps,
     summary: 'Polypropylene screw caps for bottles and containers with a secure, reusable seal.',
     specs: ['Neck sizes: 18mm – 38mm', 'Single & multi-start threads', 'Custom colours available'],
     industries: ['Pharma', 'Food', 'Beverage'],
@@ -81,6 +119,7 @@ export const products = [
   {
     id: 'tamper-evident',
     name: 'Tamper-Evident Closures',
+    image: images.tamperEvident,
     summary: 'Closures with a breakaway band that visibly indicates first-opening for safety.',
     specs: ['Pilfer-proof band', 'EPE / foam liners', 'Compliant for food & pharma'],
     industries: ['Pharma', 'Food'],
@@ -88,6 +127,7 @@ export const products = [
   {
     id: 'dispensing',
     name: 'Dispensing Caps',
+    image: images.dispensing,
     summary: 'Flip-top and disc-top dispensing closures for controlled, mess-free pouring.',
     specs: ['Flip-top / disc-top', 'Leak-resistant valve', 'Ergonomic one-hand use'],
     industries: ['Personal Care', 'Food'],
@@ -95,6 +135,7 @@ export const products = [
   {
     id: 'cr-caps',
     name: 'Child-Resistant Caps',
+    image: images.crCaps,
     summary: 'Push-and-turn closures engineered to meet child-resistance safety standards.',
     specs: ['Push & turn mechanism', 'Senior-friendly opening', 'Liner options'],
     industries: ['Pharma', 'Chemicals'],
@@ -102,6 +143,7 @@ export const products = [
   {
     id: 'induction-liners',
     name: 'Induction Seal Liners',
+    image: images.inductionLiners,
     summary: 'Heat-seal liners that create a hermetic, tamper-proof barrier for freshness.',
     specs: ['Foam-backed foil', 'Wide diameter range', 'Long shelf-life protection'],
     industries: ['Food', 'Pharma', 'Chemicals'],
@@ -109,6 +151,7 @@ export const products = [
   {
     id: 'custom',
     name: 'Custom Closures',
+    image: images.customClosures,
     summary: 'Bespoke closure design and tooling developed to your exact specification.',
     specs: ['In-house tooling support', 'Material consultation', 'Prototype to production'],
     industries: ['All sectors'],
@@ -158,15 +201,15 @@ export const certifications = [
 
 // Gallery uses category labels; swap placeholder gradients for real photos in /public/gallery
 export const galleryItems = [
-  { id: 'g1', label: 'Production Floor', category: 'Facility' },
-  { id: 'g2', label: 'Injection Moulding Line', category: 'Machinery' },
-  { id: 'g3', label: 'PP Screw Caps', category: 'Products' },
-  { id: 'g4', label: 'Tamper-Evident Closures', category: 'Products' },
-  { id: 'g5', label: 'Quality Lab', category: 'Facility' },
-  { id: 'g6', label: 'Tooling Workshop', category: 'Machinery' },
-  { id: 'g7', label: 'Dispensing Caps', category: 'Products' },
-  { id: 'g8', label: 'Warehouse & Dispatch', category: 'Facility' },
-  { id: 'g9', label: 'QC Inspection', category: 'Team' },
+  { id: 'g1', label: 'Production Floor', category: 'Facility', image: images.facility },
+  { id: 'g2', label: 'Injection Moulding Line', category: 'Machinery', image: images.productionLine },
+  { id: 'g3', label: 'PP Screw Caps', category: 'Products', image: images.ppCaps },
+  { id: 'g4', label: 'Tamper-Evident Closures', category: 'Products', image: images.tamperEvident },
+  { id: 'g5', label: 'Quality Lab', category: 'Facility', image: images.qcLab },
+  { id: 'g6', label: 'Tooling Workshop', category: 'Machinery', image: images.tooling },
+  { id: 'g7', label: 'Dispensing Caps', category: 'Products', image: images.dispensing },
+  { id: 'g8', label: 'Warehouse & Dispatch', category: 'Facility', image: images.warehouse },
+  { id: 'g9', label: 'QC Inspection', category: 'Team', image: images.team },
 ]
 
 export const galleryCategories = ['All', 'Facility', 'Machinery', 'Products', 'Team']

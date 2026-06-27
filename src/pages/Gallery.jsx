@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { galleryItems, galleryCategories } from '../data/siteConfig'
+import { galleryItems, galleryCategories, images } from '../data/siteConfig'
 import PageHeader from '../components/PageHeader'
 import Reveal from '../components/Reveal'
 import Thumb from '../components/Thumb'
@@ -14,6 +14,7 @@ export default function Gallery() {
   return (
     <>
       <PageHeader
+        image={images.qcLab}
         crumb="Gallery"
         eyebrow="Gallery"
         title="Inside our facility, machinery & products"
@@ -39,7 +40,7 @@ export default function Gallery() {
           <div className="gallery__grid">
             {items.map((g, i) => (
               <Reveal className="gallery__item" key={g.id} delay={(i % 3) * 60}>
-                <Thumb label={g.label} category={g.category} ratio="1 / 1" />
+                <Thumb label={g.label} category={g.category} image={g.image} ratio="1 / 1" />
               </Reveal>
             ))}
           </div>
@@ -49,7 +50,7 @@ export default function Gallery() {
           )}
 
           <p className="gallery__note">
-            <em>Team note: replace these placeholders with real factory, product and team photos collected during Discovery. Drop images in <code>/public/gallery</code> and swap the <code>Thumb</code> components for <code>&lt;img&gt;</code> tags.</em>
+            <em>Team note: these are license-clear stock photos. During Discovery, replace the URLs in <code>siteConfig.js</code> (the <code>images</code> object) with Sv Closures' own factory, product and team photos.</em>
           </p>
         </div>
       </section>

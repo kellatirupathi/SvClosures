@@ -24,7 +24,7 @@ export default function Products() {
             {products.map((p, i) => (
               <Reveal className="card product-row" key={p.id} delay={(i % 2) * 90}>
                 <div className="product-row__media">
-                  <Thumb label={p.name} category={p.industries[0]} ratio="4 / 3" />
+                  <Thumb label={p.name} category={p.industries[0]} image={p.image} ratio="4 / 3" />
                 </div>
                 <div className="product-row__body">
                   <h3>{p.name}</h3>
